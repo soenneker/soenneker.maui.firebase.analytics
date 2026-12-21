@@ -9,7 +9,7 @@ public class FirebaseAnalyticsService : IFirebaseAnalyticsService
 {
     public void LogEvent(string eventName, Dictionary<string, string>? parameters = null)
     {
-        if (parameters != null)
+        if (parameters is { Count: > 0 })
         {
             var keys = new NSString[parameters.Count];
             var values = new NSObject[parameters.Count];

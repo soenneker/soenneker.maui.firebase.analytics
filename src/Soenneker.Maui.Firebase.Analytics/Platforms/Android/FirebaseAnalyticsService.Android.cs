@@ -18,14 +18,16 @@ public class FirebaseAnalyticsService : IFirebaseAnalyticsService
 
     public void LogEvent(string eventName, Dictionary<string, string>? parameters = null)
     {
-        var bundle = new Bundle();
-        if (parameters != null)
+        if (parameters is not { Count: > 0 })
         {
-            foreach (KeyValuePair<string, string> param in parameters)
-            {
-                bundle.PutString(param.Key, param.Value);
-            }
+            _firebaseAnalytics.LogEvent(eventName, null);
+            return;
         }
+
+        using var bundle = new Bundle(parameters.Count);
+        foreach (KeyValuePair<string, string> param in parameters)
+            bundle.PutString(param.Key, param.Value);
+
         _firebaseAnalytics.LogEvent(eventName, bundle);
     }
 
